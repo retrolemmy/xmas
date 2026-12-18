@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mic 128K Weihnachtskarte</title>
+<meta name="claude:search" content="Eine animierte Weihnachtskarte im Retro-Computer-Look mit IT-Sicherheits-Thema. Nach dem Einschalten bootet ein winziger 1-Bit-Computer im Stil des Macintosh auf einem beigen Monitor, scannt den Nordpol nach offenen Ports, verlangt MFA für den Samichlous und zeigt dann einen Pixel-Weihnachtsbaum im Schnee. Auch bekannt als E-Card, Retro-Mac-Gruss oder 1984-Computer-Weihnachtskarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#6b0f1c;--deep:#4a0912;--ink:#fff5ea;--soft:#f3d9d2;--plat:#e5dfcf;--plat2:#c8bfa8;--gold:#f6c64f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:28px 18px 0}
+h1{font:700 clamp(36px,7vw,52px)/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0 0 10px}
+h2{font:700 28px/1.1 "Pixelify Sans",system-ui,sans-serif;margin:0 0 14px}
+.lead{max-width:62ch;margin:0 0 26px;color:var(--soft)}
+a{color:var(--gold)}
+.desk{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;justify-content:center;padding-bottom:22px;border-bottom:14px solid var(--deep)}
+.mon{flex:1 1 440px;max-width:660px;background:var(--plat);border-radius:16px 16px 10px 10px;padding:22px 22px 0;box-shadow:inset -7px -7px 0 var(--plat2),inset 3px 3px 0 #f7f3e8,0 24px 50px rgba(0,0,0,.4)}
+.glass{position:relative;background:#141414;border-radius:12px;padding:14px;box-shadow:inset 0 0 0 3px #a89e86}
+.glass::after{content:"";position:absolute;inset:14px;border-radius:8px;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.13) 2px 3px),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.12),transparent 55%)}
+canvas#scr{display:block;width:100%;aspect-ratio:512/342;image-rendering:pixelated;border-radius:8px;background:#000}
+.chin{display:flex;align-items:center;justify-content:space-between;padding:12px 6px 14px;color:#6f6754;font:500 15px "Pixelify Sans",sans-serif}
+.led{width:10px;height:10px;border-radius:50%;background:#5a5446;box-shadow:inset 0 0 0 1px #0004}
+.on .led{background:#7dff8f;box-shadow:0 0 8px #7dff8f}
+.micwrap{display:grid;justify-items:center;gap:8px;position:relative}
+.mic{position:relative;width:170px;height:62px;border:0;border-radius:9px;cursor:pointer;background:linear-gradient(#efe9db,#d4ccb6);box-shadow:inset 0 -5px 0 #b9af96,0 12px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;padding:0 14px;color:#3b362b;font:700 17px "Pixelify Sans",sans-serif}
+.mic::before{content:"";position:absolute;right:100%;top:30px;width:40px;height:7px;background:#1d1a17;border-radius:4px 0 0 4px}
+.mic .port{width:20px;height:10px;border-radius:2px;background:#2b2722;margin-left:auto}
+.mic .port+.port{margin-left:0;width:12px}
+.mic:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.micwrap small{color:var(--soft);font-size:14px}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:22px 0 8px}
+button.b{min-height:44px;padding:0 20px;border-radius:10px;border:0;font:700 17px "Pixelify Sans",sans-serif;cursor:pointer;background:var(--plat);color:#2a251c;box-shadow:inset 0 -4px 0 var(--plat2)}
+button.b.primary{background:var(--gold);box-shadow:inset 0 -4px 0 #c99a25}
+button.b:active{transform:translateY(2px)}
+.note{max-width:62ch;margin:0 0 26px}
+.note p{margin:0 0 10px}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin:0 0 40px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px;padding:40px 0;border-top:2px dashed #ffffff33}
+ol,ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+li b.n{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--plat);color:#2a251c;font:700 20px "Pixelify Sans",sans-serif}
+li p{margin:0}
+li strong{color:var(--gold)}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:6px}
+.spec div{background:var(--deep);padding:12px 14px}
+.spec b{display:block;font:700 26px/1.1 "Pixelify Sans",sans-serif;color:var(--gold)}
+.spec span{font-size:14px;color:var(--soft)}
+footer{text-align:center;padding:30px 0 50px;font:500 22px "Pixelify Sans",sans-serif}
+footer .sig{display:block;margin-top:18px;font:700 32px "Pixelify Sans",sans-serif;color:var(--gold)}
+footer .ps{margin-top:14px}
+footer small{display:block;font:14px "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin-top:6px}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <h1 id="hi">Frohe Weihnachten</h1>
+  <p class="lead" id="lead">Dein Geschenk in diesem Jahr: ein Macintosh 128K von 1984 im Hosentaschenformat, nachgebaut auf einem Raspberry Pi Pico. Bevor du ihn auspackst, probier ihn hier schon mal aus: einfach einschalten.</p>
+  <div class="note" id="note" hidden></div>
+
+  <section class="desk" aria-label="Animierte Karte">
+    <div class="mon" id="mon">
+      <div class="glass">
+        <canvas id="scr" role="img" aria-label="Ein 1-Bit-Computerbildschirm. Er bootet, scannt den Nordpol nach offenen Ports, fragt nach Multi-Faktor-Authentifizierung für den Samichlous und zeigt dann einen Weihnachtsbaum im Schnee mit den Worten Frohes Fest und ein gepatchtes, sicheres neues Jahr."></canvas>
+      </div>
+      <div class="chin"><span>VGA 640 × 480</span><span class="led"></span></div>
+    </div>
+    <div class="micwrap">
+      <button class="mic" id="micbtn" aria-label="Mic 128K ein- oder ausschalten"><span class="led"></span>Mic 128K<span class="port"></span><span class="port"></span></button>
+      <small>74 × 49 × 25 mm pures 1984</small>
+    </div>
+  </section>
+
+  <div class="ctl">
+    <button class="b primary" id="power">Einschalten</button>
+    <button class="b" id="replay">Nochmal</button>
+    <button class="b" id="sound" aria-pressed="true">Ton: an</button>
+  </div>
+  <p class="hint">Tipp: Die kleine Box ist auch ein Einschaltknopf.</p>
+
+  <section class="cols">
+    <div>
+      <h2>Kurzanleitung</h2>
+      <ol>
+        <li><b class="n">1</b><p><strong>Bildschirm.</strong> Der VGA-Anschluss ist auf der Rückseite. Nicht jeder ist so ein Retro-Freak, dass er noch VGA hat: Für HDMI-Bildschirme liegt ein VGA-zu-HDMI-Adapter bei.</p></li>
+        <li><b class="n">2</b><p><strong>Tastatur und Maus.</strong> Steck den beigelegten USB-Hub seitlich am Mic ein und schliess Tastatur und Maus daran an. Übrigens: Die Cursortasten sind nicht etwa kaputt, der Mac 128K hatte damals schlicht keine.</p></li>
+        <li><b class="n">3</b><p><strong>Strom.</strong> Das Micro-USB-Stromkabel kommt hinten rein, gleich neben den VGA-Anschluss. Ein 5-V-Netzteil genügt. Und dann: Computing wie 1984.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Unter der Haube</h2>
+      <p style="margin:0 0 10px">Ein Raspberry Pi Pico führt <a href="https://github.com/evansm7/pico-mac">pico-mac</a> aus und emuliert damit den originalen Macintosh 128K.</p>
+      <div class="spec">
+        <div><b>128K</b><span>RAM, wie 1984</span></div>
+        <div><b>7,83 MHz</b><span>Motorola 68000 wie im Original, emuliert auf einem RP2040 mit 250 MHz</span></div>
+        <div><b>1 Bit</b><span>nur Schwarz und Weiss</span></div>
+        <div><b>0 Cloud</b><span>keine Telemetrie, keine Updates, keine Sorgen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Frohe Feiertage und ein gut gepatchtes neues Jahr!<span class="sig">Stephan</span><small class="ps">P.S. Kein Netzwerk, keine Updates, keine CVEs. Endlich mal ein Gerät, um das sich BTC nicht kümmern muss.</small></footer>
+</main>
+
+<script>
+{
+/* ---------- personalisation ----------
+   Each colleague's link ends in a secret key (…#abc123…). Their card (name, greeting, text)
+   is AES-GCM encrypted below; only the matching key decrypts it. Without a key the page
+   shows the general card. Generated by build.mjs from people.json (kept private, not uploaded). */
+const CARDS=/*CARDS*/[["ScDNqOVh3E6VKj/S","hm1cjYRsXQOpzGB5YShO+dkJvWq3foSFboGJtuNnVrDsbNA/w+sz/5EWgyVf97+H5OIoaNPyCCxhvB3XpJqOd6MLAoztSEtoYMF9ooHLbmufvQG2//VUaA/6u+NFIpuljVx8wnYXW+r7b+pVJGOPTXmpiY4JC0yexiQmU/AVEXlLO0Qjn8O5k21zL/fyp+ULgLdgk8RXmu/hjTfSYuuSI5ymvxHnALPh39tvB8zJmRHZGilxFsg4Z+NDaiWGSSIEuT4wZUR66impdtj54iMywf7X6P/tLqpz+oiQaji1Y6t7pTR6sD/Gjmrebj5tdbK/NdKEfEtCrQC72ZJUsfYtGBePeDQ3uzvtf0MWUjOEmrXeQLZLQYQwwwX+izIW8Ws7yQSAt2D5LZiq+pXd4eR1+YxK8TDt9YYBogAhhPfc95EmktmxE4S8lRa/InpLG15G3Q0n8UeGGy2P4jNF5Yee1x/rj6TBpUzGBmDY8Xwe+a1NrArg01sEsMxR+fUjzfwgfFvzNNru6kw/BXWIx9dQbntGkhsz/8K2nv96DxEzXEy5+PqjupbCQZo3Xucuu/u/5uKAvfROoZr5Xy6VT15tVySJDK+gHin8C/GwXm6h+yP2baT4pQRDvyN2uADNbCv4nwNvs0ib5+vhlJ7STz0ZOGpoDZd7WyNCP60o5Yh0NcBstp+7xs4jjNsMxgoZmsKSyocim0mKpuy63IHx4IoUelhyAXF/UAJTwZjvnJS8/2hkF5O19G1DOMQt4fUckR/Rv5caz8K7OEKP2Sh4BcJHtKi/hnuQb3qegmpxH4YVMe5g/JfC+OnImogC6Z7fg+yrjLzGdhIDa+XFBPuNBJ4+7gfhNKTRqqKAk9qJvODz/Y/qBzG005Kxp11FLWprjxqDzPHIACWoutyyVveJAMCD"],["D7cBN0t7cbSQgQff","LAkcLXpY1GxMTrOHpjVcKNSTco2q/k/pr65rnxLRlbLgpst6KScR+U1ZiAb3llaHRoKkxuIVV7jiXPUbp8AI1uwYAYyFQC/RPSUESn1zE0lyuNvT9B67OpWCKNza64dpEwEA3j7mDYhJxLfyRinUFHwsa7K5xtTTxyJzjah5n5hs58t4jgYkSa7CTSQuK2A+AN99hF8wpCVlcaPOkQ6p9Hy4j3E/3U76g83SAOpsr0qzGZU9xVwQfcTJw+ML64DtWgKyFRmH24HLubKjXKCEdKp99msdxjbMDyUYdSAiC/J8lkxyaYAtQ7ryx0gVrbeiIpLC1vATMiSZU/ZImynN3xYNvKIybL3RKvfp4VolAg3kio8FD5sMCmpYdP59cqNqegpQx/2rEUHQC6oAjFhLweSWAjx8NdFbKj9h/ION2pB16n1WwlFCRmfPlt4HanfmgeNF5CBiYo8IvqUK4V9vxi0/+jFkKZmFdT5ulnll1H4+n4ucNBORy3WyvSgDz5JB/BTK/XU4IZrOivIXil9YVkLjKb8oOqs/Wt5EEtygJ6VU9klabD/YdFzND0bnUrBxKBbjVIk8yg3EkwFsdndn5A07+JgsNLUjsEa1Goh2BY98lKekz3VsqrGIhoh22QaCEzRowzf2erwc0arzRw7rw8Hf60vx92Ovr9KeCfacPjlQSdfUgwiWf5sFERDXmzXWEKpdpn3ZwBrDRimoCmwC1XJASdPxrWuCzq8Gd9AQ1+qEi4bq57Brbw=="],["B3X7aiCphhP+6c7T","ZXsanuuRJnoOYyo6+rd8bkOMDaCslImFbrsVnGhSZgY21y6ddKHInqsbTthHiGrn0hdL45TEf8cljMQ277s5LZ/03X3BChXrpxYve8M1QGO/56RcNOQJ4Z9ehwjH3AQ5w8q8zzBsZTJd/hTAXg525KvUzRBfkumcBawSaTp3mWMfKEEzn4CTnVAcbtk4MjNW7Jrq4PKYKDTFA6pZwLFKHT8QrS2PjYkp+uSCSnQcOAgJg96qWorlLtOTZIHoa54iby3NCspfv8f8ZaatYOeFJFi/G57vmTN8FAhg+kEE1dyqT1mHlX+Jc0I6nxJ++K3E79xSrb+/EJqCqGGs+PnzhDg2MhYuTLgsSBFynkGQzOYhQw0li8SMPWTEnyKe1l3p0aQAkiNLSqkTrnjtz5DV9MiWFGgBfV68Bxcwl0Q50D6gILcMvsZ47kB0ODBD9j1eqoxCtNFRF4OLygcwdOEVTZJFIGj81R21pNnWznhX0+QNMnuSm2dnJlYJrdLJt/E2AvWUWw+cd7MDTXXJIuOxZoXyNMe/Ff3VJgr2WESD8AsR2ilniEqCZQhZSF2gL+PD4MCapUzYkprB1ks4VajwlUNRKQBgaE07T5kevF3NcJDZ3amCfIgA89aGlhN/9/D/rtoPzpaIDUdVxN0sxSth0b3QCUkaxAvLsHSsboztmKsrTDzSZiH0R2Wv2TDX5Vw5SORPGnH0QI7qebZu9d3UiZY7Ym4n1KHyXwaLFIsiV0nFAvoy7e81YrCW4kTRJUa0xlYVKnLVQ32f2CreoanDjab9EQ=="],["IHP2N/1Lj3CisRxF","mJbHeMlp1VNs9Ehx2zpLO54dwLLPhmzRAj9Mg/fngUuTv4TUu125H9ci0oPnBhhcHAxt5x2pid6Rtug5H4heoGIcyJqEL8/X2pAe5+bGOB6izM/Ge2vjQhmDhZRDandAsc+k1e/XyNrs9xt/xRcLTqNYXHxdWHEOhMVfi7VfsZDcjrsBzCBJCPaiSba0gGIxn6S20Wa5Gqhk3LABpGkHK9CLHO/ads0B0s84pXXaHbiHDpLT91innZqzRPwN/5XSbfW1zzSpOvoW1gtbPEhtOCj56zCNFWuHj/FgBFB2ke0v3U7Dt7JWLg0Jwa3HVSFn0OTHXzo6xUG2ECsIXLaj1U1Rt4G+p3AnbS6SA3lEzjbZj1ML7i/bAvTY6OVw1E0FMUxpYC1KHhhbcTY6wb7DQUyLjffXxv0JjRdWB4zX8OR+6/sC01OrEUw1NVD0qTyA3ZJLiNgfSduEo5Jl2Q+Wpq5hNulcDfqj7gjYxhzyo4W82vlksLbxtfNj8L3FB8moSxo2V2Jx1fUnT6wyunsuOHuSoeW4RrkjqQ1rsPzk/Ko8sisf15U/g5xIz6HqnGIXiXrTDbNNKgd/XRhUK5Ej7sEC+CQyBprLD3MkSNqUJFaqIDOk8x8WW9tOpKYCCcd2gXhJ5iNzumaXMJM+Qkx0ubWLyM+PPh6dbcXdzgQdLY8xJ4ai+W+G+NpxSHk/KXzT5xWNIi2jVP/pwJ76W1qgiQO2E0YD0OzB7qo8yxcLhDEN+ObfLyu6B3/U2vHU44zF4BFWtQyDzZwmjRdnZ1gT"]]/*END*/;
+let who='',handle='elf';
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(tok){
+  if(tok.length<12||!self.crypto?.subtle)return null;
+  const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(tok));
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  for(const [iv,ct] of CARDS){try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},k,b64(ct))))}catch(e){}}
+  return null;
+}
+/* the claude.ai viewer may hand over the #key after load, so apply on load and on every hash change */
+async function applyPerson(){
+  const tok=location.hash.slice(1).replace(/[^A-Za-z0-9]/g,'');
+  const person=(await unlock(tok))||{};
+  who=person.name||'';handle=person.handle||'elf';
+  document.getElementById('hi').textContent=who?(person.greet||'Hallo')+' '+who:'Frohe Weihnachten';
+  const n=document.getElementById('note');n.replaceChildren();
+  for(const t of (person.note||'').split(/\n\s*\n/))if(t.trim()){const p=document.createElement('p');p.textContent=t.trim();n.append(p)}
+  n.hidden=!person.note;document.getElementById('lead').hidden=!!person.note;
+  SCHED[1].s=handle+'  (gruppen: brav-liste, wheel)';
+  MSG[0][0]=who?'AN: '+who.toUpperCase():'';
+}
+
+/* ---------- screen setup ---------- */
+const W=512,H=342;
+const scr=document.getElementById('scr');scr.width=W;scr.height=H;
+const ctx=scr.getContext('2d',{willReadFrequently:true});
+const F1='Silkscreen, monospace',F2='VT323, monospace';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function pat(rows){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(ch=='#')x.fillRect(i,y,1,1)}));return ctx.createPattern(c,'repeat')}
+const GREY=pat(['#.','.#']);
+const DOTS=pat(['#...','....','..#.','....']);
+function bmp(rows,x,y){rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==' ')return;ctx.fillStyle=ch=='#'?'#000':'#fff';ctx.fillRect(x+i,y+j,1,1)}))}
+function txt(s,x,y,size,font,col,align){
+  ctx.font=size+'px '+(font||F1);ctx.fillStyle=col||'#000';ctx.textAlign='left';ctx.textBaseline='top';
+  const w=ctx.measureText(s).width;if(align=='center')x-=w/2;else if(align=='right')x-=w;
+  ctx.fillText(s,Math.round(x),Math.round(y));
+}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2;
+
+const ARROW=['#','##','#.#','#..#','#...#','#....#','#.....#','#......#','#.......#','#........#','#.....#####','#..#..#','#.# #..#','##  #..#','#    #..#','     #..#','      ##'];
+const TREEICON=['    #','   ###','  #####','   ###','  #####',' #######','  #####',' #######','#########','    #','    #'];
+
+/* ---------- drawing pieces ---------- */
+function lock(cx,cy,s,inv){
+  const fg=inv?'#fff':'#000',bg=inv?'#000':'#fff';
+  ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);
+  ctx.strokeStyle=fg;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(-7,-8);ctx.arc(0,-8,7,Math.PI,0);ctx.lineTo(7,0);ctx.stroke();
+  ctx.fillStyle=bg;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-12,-2,24,20,3);ctx.fill();ctx.stroke();
+  ctx.fillStyle=fg;ctx.fillRect(-6,3,2,3);ctx.fillRect(4,3,2,3);
+  ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,8,5,.2*Math.PI,.8*Math.PI);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-10,-12);ctx.quadraticCurveTo(-2,-32,15,-22);ctx.lineTo(9,-12);ctx.closePath();ctx.fill();
+  ctx.fillStyle=bg;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-12,-14,24,5,2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(15,-22,3,0,7);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+function win(x,y,w,h,title){
+  rect(x+1,y+1,w,h,'#000');rect(x,y,w,h,'#000');rect(x+1,y+1,w-2,h-2,'#fff');
+  for(let i=0;i<6;i++)rect(x+3,y+4+i*2,w-6,1,'#000');
+  rect(x,y+18,w,1,'#000');
+  ctx.font='8px '+F1;const tw=ctx.measureText(title).width+12;
+  rect(x+w/2-tw/2,y+2,tw,15,'#fff');txt(title,x+w/2,y+5,8,F1,'#000','center');
+  rect(x+8,y+3,13,13,'#fff');ctx.strokeStyle='#000';ctx.lineWidth=1;ctx.strokeRect(x+9.5,y+4.5,10,10);
+}
+function dialog(x,y,w,h){rect(x,y,w,h,'#000');rect(x+1,y+1,w-2,h-2,'#fff');rect(x+3,y+3,w-6,h-6,'#000');rect(x+5,y+5,w-10,h-10,'#fff')}
+function btn(x,y,w,h,label,def,down){
+  ctx.strokeStyle='#000';
+  if(def){ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x-4.5,y-4.5,w+9,h+9,10);ctx.stroke()}
+  ctx.lineWidth=1;ctx.fillStyle=down?'#000':'#fff';ctx.beginPath();ctx.roundRect(x+.5,y+.5,w,h,8);ctx.fill();ctx.stroke();
+  txt(label,x+w/2,y+h/2-4,8,F1,down?'#fff':'#000','center');
+}
+function wrap(s,x,y,maxW,lh,size,font,col){
+  ctx.font=size+'px '+font;let line='',yy=y;
+  for(const w of s.split(' ')){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){txt(line,x,yy,size,font,col);line=w;yy+=lh}else line=t}
+  if(line)txt(line,x,yy,size,font,col);
+}
+function menubar(){
+  rect(0,0,W,19,'#fff');rect(0,19,W,1,'#000');
+  bmp(TREEICON,14,4);
+  let x=36;for(const m of ['Ablage','Bearbeiten','Darstellung','Schlitten','Spezial']){txt(m,x,6,8);ctx.font='8px '+F1;x+=ctx.measureText(m).width+16}
+  txt('24.12.',W-12,6,8,F1,'#000','right');
+}
+function desktop(){
+  rect(0,0,W,H,GREY);menubar();
+  // disk
+  rect(452,32,34,24,'#fff');ctx.strokeStyle='#000';ctx.lineWidth=1;ctx.strokeRect(452.5,32.5,33,23);rect(456,47,26,1,'#000');rect(478,50,4,3,'#000');
+  rect(434,60,70,11,'#fff');txt('Geschenke',469,62,8,F1,'#000','center');
+  // trash
+  rect(457,284,24,4,'#000');rect(464,281,10,3,'#000');rect(459,288,20,24,'#fff');ctx.strokeRect(459.5,288.5,19,23);
+  for(let i=0;i<3;i++)rect(464+i*5,292,1,16,'#000');
+  rect(434,316,70,11,'#fff');txt('Papierkorb',469,318,8,F1,'#000','center');
+}
+
+/* ---------- terminal script ---------- */
+const LINES=[
+  ['>','whoami'],
+  ['',handle+'  (gruppen: brav-liste, wheel)'],
+  ['>','nmap -sV nordpol.local'],
+  ['','PORT      STATE  SERVICE'],
+  ['','25/tcp    open   wunschzettel-smtp'],
+  ['','443/tcp   open   schlitten-api  TLS 1.3'],
+  ['','1224/tcp  open   kamin  (!)'],
+  ['>','sudo audit unartig_liste.db'],
+  ['','[!] Passwort "HoHoHo123" mehrfach genutzt'],
+  ['','[!] PIN auf Post-it am Kühlschrank'],
+  ['','[+] 2 Funde, 0 Kohle verteilt'],
+  ['>','patch --all --vor-der-bescherung'],
+  ['','[####################] 100%'],
+  ['','[OK] 128K pure Sicherheit.'],
+];
+const CPS=20;let tt=0;
+const SCHED=LINES.map(([p,s])=>{let st,d=0;if(p=='>'){st=tt+.45;d=s.length/CPS;tt=st+d+.3}else{st=tt;tt+=.14}return{p,s,st,d}});
+const TERM_LEN=tt;
+
+/* ---------- timeline (seconds after power) ---------- */
+const T={boot:.7,welcome:3.2,desk:5.4,term:6.2};
+T.dlg=T.term+TERM_LEN+1.1;T.press=T.dlg+2.6;T.mfa=T.dlg+3.1;T.fin=T.mfa+4.2;T.show=T.fin+.7;
+
+function terminal(t){
+  win(30,34,404,262,'SecureSanta.term');
+  const lt=t-T.term,lh=15,maxL=15,x=40,y0=58;
+  const vis=[];let chars=0;
+  for(const l of SCHED){if(lt<l.st-(l.p=='>'?.45:0))break;if(l.p=='>'){const n=clamp(Math.floor((lt-l.st)*CPS),0,l.s.length);chars+=n;vis.push('> '+l.s.slice(0,n))}else vis.push(l.s)}
+  if(!vis.length||lt>=TERM_LEN)vis.push('> ');
+  const show=vis.slice(-maxL);
+  show.forEach((s,i)=>txt(s,x,y0+i*lh,16,F2));
+  if(Math.floor(t*2.5)%2){ctx.font='16px '+F2;const last=show[show.length-1];rect(x+ctx.measureText(last).width+1,y0+(show.length-1)*lh+2,7,12,'#000')}
+  return chars;
+}
+function alertBox(t){
+  const x=96,y=104,w=320,h=128;dialog(x,y,w,h);
+  lock(x+34,y+46,1.05,false);
+  wrap('Samichlous.app möchte durch deinen Kamin kommen.',x+64,y+18,236,13,8,F1);
+  wrap('Diese Anmeldung per Multi-Faktor-Authentifizierung bestätigen?',x+64,y+50,236,13,8,F1);
+  btn(x+70,y+90,90,22,'Ablehnen',false,false);
+  btn(x+196,y+90,100,22,'MFA prüfen',true,t>=T.press&&t<T.press+.35);
+}
+function mfaBox(){
+  const x=96,y=104,w=320,h=128;dialog(x,y,w,h);
+  lock(x+34,y+46,1.05,false);
+  txt('Zugriff gewährt. Ho ho ho!',x+64,y+20,8);
+  const rows=[['etwas, das du hast','einen Schlitten'],['etwas, das du bist','fröhlich'],['etwas, das du weisst','wer unartig war']];
+  rows.forEach(([a,b],i)=>{txt('['+(i+1)+'] '+a+':',x+64,y+44+i*20,8);txt(b,x+82,y+54+i*20,8)});
+}
+function pointer(t){
+  let px=300,py=250;
+  if(t>=T.dlg){const p=ease(clamp((t-T.dlg-.5)/1.8,0,1));px=300+(342-300)*p;py=250+(204-250)*p}
+  bmp(ARROW,Math.round(px),Math.round(py));
+}
+
+/* ---------- finale ---------- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const STARS=Array.from({length:40},()=>[rnd()*W,rnd()*200,rnd()]);
+const TREE={cx:384,base:290,h:200};
+const BALLS=[];
+[[.38,.42],[.68,.62],[1,.85]].forEach(([b,wf],k)=>{const y=TREE.base-TREE.h+b*TREE.h-10-k*2;const hw=wf*TREE.h*.5-12;for(let i=0;i<4+k;i++){BALLS.push([TREE.cx-hw+(2*hw)*(i+.5)/(4+k),y-((i%2)*16)-k*2])}});
+let flakes=[];
+function resetFlakes(){flakes=Array.from({length:110},()=>({x:rnd()*W,y:rnd()*H,v:12+rnd()*30,s:rnd()<.3?2:1,p:rnd()*6}))}
+resetFlakes();
+const MSG=[[who?'AN: '+who.toUpperCase():'',22,46,8],['FROHES',22,70,32],['FEST!',22,106,32],['und ein gepatchtes,',22,158,16],['sicheres neues Jahr',22,180,16],['VON: STEPHAN',22,214,8]];
+
+function star(x,y,r,on){
+  ctx.fillStyle='#fff';ctx.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.fill();
+  if(on){ctx.strokeStyle='#fff';ctx.lineWidth=1;for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*(r+3),y+Math.sin(a)*(r+3));ctx.lineTo(x+Math.cos(a)*(r+7),y+Math.sin(a)*(r+7));ctx.stroke()}}
+}
+function finale(t,dt){
+  const ft=t-T.show;
+  rect(0,0,W,H,'#000');
+  STARS.forEach(([x,y,p])=>{if(Math.sin(ft*2+p*20)>-.6)rect(x|0,y|0,1,1,'#fff')});
+  // hills
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,300);ctx.quadraticCurveTo(140,280,270,298);ctx.quadraticCurveTo(400,316,512,292);ctx.lineTo(W,H);ctx.fill();
+  // tree grows from the ground
+  const g=reduced?1:ease(clamp(ft/3,0,1));
+  const {cx,base,h}=TREE,top=base-h;
+  ctx.save();ctx.beginPath();ctx.rect(0,base+40-g*(h+70),W,H);ctx.clip();
+  rect(cx-7,base-6,14,18,'#fff');rect(cx-5,base-4,10,14,DOTS);
+  [[0,.38,.42],[.24,.68,.62],[.5,1,.85]].forEach(([a,b,wf])=>{
+    const ty=top+a*h,by=top+b*h-6,hw=wf*h*.5;
+    ctx.beginPath();ctx.moveTo(cx,ty);ctx.lineTo(cx+hw,by);ctx.lineTo(cx-hw,by);ctx.closePath();
+    ctx.fillStyle=GREY;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  });
+  BALLS.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fillStyle=((Math.floor(ft*2)+i)%2)?'#fff':'#000';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()});
+  star(cx,top-2,10,Math.floor(ft*2)%2==0);
+  ctx.restore();
+  // presents
+  if(g>.6){
+    const gifts=[[cx-78,286,40,26,'MIC'],[cx+28,280,30,32,''],[cx+60,292,24,20,'']];
+    gifts.forEach(([x,y,w,hh,l])=>{rect(x-1,y-1,w+2,hh+2,'#000');rect(x,y,w,hh,'#fff');rect(x+w/2-2,y,4,hh,'#000');rect(x,y+hh/2-2,w,4,'#000');
+      ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x+w/2-5,y-3,5,3,0,0,7);ctx.ellipse(x+w/2+5,y-3,5,3,0,0,7);ctx.stroke();
+      if(l){rect(x+3,y+3,16,9,'#fff');txt(l,x+4,y+4,8)}});
+  }
+  // message types out
+  let n=reduced?999:Math.floor((ft-2.4)*16);
+  MSG.forEach(([s,x,y,size])=>{if(n<=0||!s)return;txt(s.slice(0,n),x,y,size,F1,'#fff');n-=s.length});
+  if(reduced||ft>6)txt('128K RAM  *  0 CVEs  *  100% FREUDE',W/2-10,326,8,F1,'#000','center');
+  // snow
+  flakes.forEach(f=>{if(!reduced){f.y+=f.v*dt;f.x+=Math.sin(ft*1.3+f.p)*.25;if(f.y>H){f.y=-2;f.x=rnd()*W}}
+    const onGround=f.y>292;rect(f.x|0,f.y|0,f.s,f.s,onGround?'#000':'#fff')});
+}
+
+/* ---------- audio ---------- */
+let ac=null,muted=false;
+function tone(f,at,d,type,vol){if(!ac||muted)return;const t0=ac.currentTime+(at||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.05,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
+function chime(){[261.6,329.6,392,523.3].forEach((f,i)=>tone(f,i*.012,2.6,'triangle',.07))}
+function beep(){tone(660,0,.14,'square',.04);tone(880,.15,.2,'square',.04)}
+function click(){tone(1800+Math.random()*600,0,.018,'square',.015)}
+function jingle(){
+  const N={E:659.3,G:784,C:523.3,D:587.3,F:698.5,g:392};
+  const song='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2';
+  let at=0;for(const n of song.split(' ')){const d=parseFloat(n.slice(1))*.2;tone(N[n[0]],at,d*.9,'square',.035);tone(N[n[0]]/2,at,d*.9,'triangle',.04);at+=d}
+}
+
+/* ---------- main loop ---------- */
+let powered=false,t0=0,last=0,fired=new Set(),lastChars=0;
+const EVENTS=[[T.boot,chime],[T.dlg,beep],[T.press,click],[T.show+.3,jingle]];
+const monEl=document.getElementById('mon'),micEl=document.getElementById('micbtn'),pwrBtn=document.getElementById('power');
+
+function render(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  ctx.globalAlpha=1;
+  if(!powered){
+    rect(0,0,W,H,'#000');
+    if(Math.floor(now/600)%2)txt('BITTE EINSCHALTEN',W/2,H/2-4,8,F1,'#fff','center');
+  }else{
+    let t=(now-t0)/1000;
+    if(reduced)t=T.show+8;
+    for(const [at,fn] of EVENTS)if(t>=at&&!fired.has(at)){fired.add(at);if(t-at<1)fn()}
+    if(t<T.boot){rect(0,0,W,H,'#000');const p=clamp((t-.3)/.4,0,1);if(p>0)rect(0,H/2-p*H/2,W,Math.max(1,p*H),'#fff')}
+    else if(t<T.desk){
+      rect(0,0,W,H,GREY);
+      if(t<T.welcome){rect(W/2-30,H/2-36,60,64,'#fff');lock(W/2,H/2-2,1.6,false)}
+      else{dialog(W/2-170,H/2-40,340,80);txt('Willkommen am Mic 128K',W/2,H/2-20,16,F1,'#000','center');txt('secure boot: ok   ram: 128K   freude: max',W/2,H/2+10,8,F1,'#000','center')}
+    }
+    else if(t<T.fin){
+      desktop();
+      if(t>=T.term){const c=terminal(t);if(c>lastChars){click();lastChars=c}}
+      if(t>=T.dlg&&t<T.mfa)alertBox(t);
+      if(t>=T.mfa)mfaBox();
+      pointer(t);
+    }
+    else if(t<T.show){
+      desktop();terminal(t);mfaBox();
+      const p=(t-T.fin)/(T.show-T.fin);ctx.strokeStyle='#000';ctx.lineWidth=1;
+      for(let i=0;i<6;i++){const q=clamp(p*1.4-i*.08,0,1);if(q<=0||q>=1)continue;const w=W*q,h=H*q;ctx.strokeRect(W/2-w/2+.5,H/2-h/2+.5,w,h)}
+    }
+    else finale(t,dt);
+  }
+  // force true 1-bit
+  const img=ctx.getImageData(0,0,W,H),d=img.data;
+  for(let i=0;i<d.length;i+=4){const v=d[i]*.3+d[i+1]*.59+d[i+2]*.11>=128?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}
+  ctx.putImageData(img,0,0);
+  requestAnimationFrame(render);
+}
+
+function start(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=null}
+  powered=true;t0=performance.now();fired=new Set();lastChars=0;seed=7;resetFlakes();
+  monEl.classList.add('on');micEl.classList.add('on');pwrBtn.textContent='Ausschalten';
+}
+function stop(){powered=false;monEl.classList.remove('on');micEl.classList.remove('on');pwrBtn.textContent='Einschalten'}
+const toggle=()=>powered?stop():start();
+pwrBtn.addEventListener('click',toggle);
+micEl.addEventListener('click',toggle);
+document.getElementById('replay').addEventListener('click',start);
+const snd=document.getElementById('sound');
+snd.addEventListener('click',()=>{muted=!muted;snd.textContent='Ton: '+(muted?'aus':'an');snd.setAttribute('aria-pressed',String(!muted))});
+
+applyPerson();addEventListener('hashchange',applyPerson);
+const go=()=>requestAnimationFrame(render);
+Promise.race([Promise.all([document.fonts.load('8px Silkscreen'),document.fonts.load('16px Silkscreen'),document.fonts.load('32px Silkscreen'),document.fonts.load('16px VT323')]),new Promise(r=>setTimeout(r,2500))]).then(go,go);
+
+/* ---------- page snow ---------- */
+if(!reduced){
+  const sc=document.getElementById('snow'),sx=sc.getContext('2d');let fl=[],sw=0,sh=0;
+  const size=()=>{const r=devicePixelRatio||1;sw=innerWidth;sh=innerHeight;sc.width=sw*r;sc.height=sh*r;sx.setTransform(r,0,0,r,0,0);fl=Array.from({length:Math.round(sw*sh/9000)},()=>({x:Math.random()*sw,y:Math.random()*sh,r:1+Math.random()*2.2,v:20+Math.random()*40,p:Math.random()*6}))};
+  size();addEventListener('resize',size);
+  let lt=0;const fall=n=>{const dt=Math.min(.05,(n-lt)/1000||0);lt=n;sx.clearRect(0,0,sw,sh);sx.fillStyle='rgba(255,255,255,.75)';
+    for(const f of fl){f.y+=f.v*dt;f.x+=Math.sin(n/1500+f.p)*.3;if(f.y>sh+4){f.y=-4;f.x=Math.random()*sw}sx.fillRect(f.x,f.y,f.r,f.r)}
+    requestAnimationFrame(fall)};
+  requestAnimationFrame(fall);
+}
+}
+</script>
+</body>
+</html>
