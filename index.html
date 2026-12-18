@@ -331,6 +331,67 @@ function jingle(){
 }
 
 /* ---------- main loop ---------- */
+/* ---------- easter eggs (psst!) ----------
+   1) type 1984 → system error + reboot
+   2) cursor keys → the Mac 128K had none
+   3) click/tap the star on the tree (finale) → Samichlous flies by */
+let bombAt=0,toastAt=0,sleighAt=0,curT=-1,keys='';
+function bauble(cx,cy){
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(cx,cy+4,11,0,7);ctx.fill();
+  rect(cx-4,cy-10,8,5,'#000');
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx-4,cy,3,0,7);ctx.fill();
+  ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-10);ctx.quadraticCurveTo(cx+4,cy-20,cx+11,cy-18);ctx.stroke();
+  ctx.lineWidth=1;for(let i=0;i<4;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(cx+13-Math.cos(a)*4,cy-19-Math.sin(a)*4);ctx.lineTo(cx+13+Math.cos(a)*4,cy-19+Math.sin(a)*4);ctx.stroke()}
+}
+function bombBox(e){
+  const x=96,y=116,w=320,h=110;dialog(x,y,w,h);
+  bauble(x+34,y+44);
+  txt('Ein Systemfehler ist aufgetreten.',x+64,y+20,8);
+  wrap('Ursache: Weihnachtsfreude-Überlauf. ID = 24',x+64,y+40,236,13,8,F1);
+  btn(x+196,y+78,100,20,'Neustart',false,e>2.8&&e<3.2);
+}
+function toastBox(){
+  const x=86,y=34,w=340,h=44;dialog(x,y,w,h);
+  txt('Cursortasten? Gab es 1984 noch nicht.',W/2,y+12,8,F1,'#000','center');
+  txt('Nimm die Maus wie alle anderen!',W/2,y+26,8,F1,'#000','center');
+}
+function sleigh(x,y){
+  ctx.strokeStyle='#fff';ctx.fillStyle='#fff';
+  // banner on a rope
+  ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-4,y+2);ctx.lineTo(x-22,y+3);ctx.stroke();
+  ctx.font='8px '+F1;const bt='BTC: 0 OFFENE TICKETS',bw=Math.round(ctx.measureText(bt).width+12);
+  rect(x-22-bw,y-4,bw,15,'#fff');txt(bt,x-22-bw+6,y,8);
+  ctx.fillStyle='#fff';ctx.strokeStyle='#fff';
+  // sleigh body and runner
+  ctx.beginPath();ctx.moveTo(x,y-2);ctx.lineTo(x+30,y-2);ctx.lineTo(x+34,y-10);ctx.lineTo(x+38,y-10);ctx.lineTo(x+34,y+8);ctx.lineTo(x+4,y+8);ctx.closePath();ctx.fill();
+  ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-2,y+13);ctx.lineTo(x+36,y+13);ctx.quadraticCurveTo(x+42,y+13,x+42,y+8);ctx.stroke();
+  rect(x+8,y+8,2,5,'#fff');rect(x+28,y+8,2,5,'#fff');
+  // Samichlous with hat and sack
+  ctx.beginPath();ctx.arc(x+18,y-7,5,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(x+13,y-11);ctx.lineTo(x+16,y-23);ctx.lineTo(x+23,y-11);ctx.fill();
+  rect(x+16,y-9,1,1,'#000');rect(x+20,y-9,1,1,'#000');ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(x+6,y-5,6,0,7);ctx.fill();
+  // harness
+  ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+38,y-8);ctx.lineTo(x+90,y-2);ctx.stroke();
+  // two reindeer
+  for(const [rx,ph] of [[x+58,0],[x+88,1.5]]){
+    const b=Math.round(Math.sin(curT*9+ph)*2);
+    ctx.beginPath();ctx.ellipse(rx,y-2+b,11,5,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(rx+13,y-10+b,4,3,0,0,7);ctx.fill();
+    ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rx+8,y-4+b);ctx.lineTo(rx+12,y-9+b);ctx.stroke();
+    ctx.lineWidth=1.5;
+    for(let i=0;i<4;i++){const lx=rx-7+i*4.5,sw=Math.sin(curT*14+ph+i*1.7)*3;ctx.beginPath();ctx.moveTo(lx,y+2+b);ctx.lineTo(lx+sw,y+10+b);ctx.stroke()}
+    ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(rx+12,y-12+b);ctx.lineTo(rx+9,y-19+b);ctx.moveTo(rx+10,y-16+b);ctx.lineTo(rx+6,y-17+b);ctx.moveTo(rx+14,y-12+b);ctx.lineTo(rx+16,y-19+b);ctx.moveTo(rx+15,y-16+b);ctx.lineTo(rx+19,y-17+b);ctx.stroke();
+  }
+  if(Math.floor(curT*4)%2){ctx.beginPath();ctx.arc(x+104,y-9+Math.round(Math.sin(curT*9+1.5)*2),2.5,0,7);ctx.fill()}
+}
+function bells(){[1568,1760,2093,1760].forEach((f,i)=>{for(let k=0;k<5;k++)tone(f,(k*4+i)*.09,.12,'triangle',.03)})}
+function drawEggs(now,t){
+  if(sleighAt){const e=(now-sleighAt)/1000,x=-60+e*70;if(t<T.show||x-180>W)sleighAt=0;else sleigh(Math.round(x),Math.round(30+Math.sin(e*1.6)*5))}
+  if(toastAt){if((now-toastAt)/1000>3)toastAt=0;else toastBox()}
+  if(bombAt){const e=(now-bombAt)/1000;if(e>3.6){bombAt=0;start();return}bombBox(e)}
+}
+
 let powered=false,t0=0,last=0,fired=new Set(),lastChars=0;
 const EVENTS=[[T.boot,chime],[T.dlg,beep],[T.press,click],[T.show+.3,jingle]];
 const monEl=document.getElementById('mon'),micEl=document.getElementById('micbtn'),pwrBtn=document.getElementById('power');
@@ -364,6 +425,7 @@ function render(now){
       for(let i=0;i<6;i++){const q=clamp(p*1.4-i*.08,0,1);if(q<=0||q>=1)continue;const w=W*q,h=H*q;ctx.strokeRect(W/2-w/2+.5,H/2-h/2+.5,w,h)}
     }
     else finale(t,dt);
+    curT=t;drawEggs(now,t);
   }
   // force true 1-bit
   const img=ctx.getImageData(0,0,W,H),d=img.data;
@@ -379,6 +441,16 @@ function start(){
 }
 function stop(){powered=false;monEl.classList.remove('on');micEl.classList.remove('on');pwrBtn.textContent='Einschalten'}
 const toggle=()=>powered?stop():start();
+addEventListener('keydown',e=>{
+  if(!powered||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key.startsWith('Arrow')){if(!toastAt){toastAt=performance.now();tone(220,0,.12,'square',.04)}return}
+  if(e.key.length==1){keys=(keys+e.key).slice(-4);if(keys=='1984'&&!bombAt){bombAt=performance.now();keys='';tone(300,0,.25,'square',.05);tone(150,.25,.6,'square',.05)}}
+});
+scr.addEventListener('click',e=>{
+  if(!powered||curT<T.show+3||sleighAt)return;
+  const r=scr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(Math.hypot(x-TREE.cx,y-(TREE.base-TREE.h-2))<24){sleighAt=performance.now();bells()}
+});
 pwrBtn.addEventListener('click',toggle);
 micEl.addEventListener('click',toggle);
 document.getElementById('replay').addEventListener('click',start);
